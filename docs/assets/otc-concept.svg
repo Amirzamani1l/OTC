@@ -1,0 +1,46 @@
+<svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concept illustration of the OTC RSI alert indicator">
+  <defs>
+    <style>
+      .mono { font-family: 'Fira Code', 'Consolas', monospace; }
+      .title { font-size: 15px; font-weight: 700; fill: #e6edf3; }
+      .label { font-size: 12px; fill: #9fb3c8; }
+      .small { font-size: 11px; fill: #8a96a3; }
+      .alert { font-size: 13px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="420" rx="12" fill="#0b0f14"/>
+  <rect x="0" y="0" width="720" height="34" rx="12" fill="#151b22"/>
+  <rect x="0" y="22" width="720" height="12" fill="#151b22"/>
+  <circle cx="22" cy="17" r="6" fill="#ff5f57"/>
+  <circle cx="42" cy="17" r="6" fill="#febc2e"/>
+  <circle cx="62" cy="17" r="6" fill="#28c840"/>
+  <text x="360" y="21" text-anchor="middle" class="mono small">OTC.mq4 — RSI alert indicator (MetaTrader 4)</text>
+
+  <!-- price chart -->
+  <text x="36" y="62" class="mono title">Price chart (any symbol / timeframe)</text>
+  <rect x="36" y="74" width="648" height="120" rx="6" fill="none" stroke="#2b3644"/>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="2.5"
+    points="48,160 110,148 170,156 230,128 290,136 350,110 410,118 470,92 530,100 590,84 650,96 672,88"/>
+  <circle cx="590" cy="84" r="5" fill="#f59e0b"/>
+
+  <!-- RSI panel -->
+  <text x="36" y="224" class="mono title">RSI (period = 14, closing price)</text>
+  <rect x="36" y="236" width="648" height="110" rx="6" fill="none" stroke="#2b3644"/>
+  <!-- 70 / 30 lines: panel y 236..346, RSI 100 at top, 0 at bottom -->
+  <line x1="36" y1="269" x2="684" y2="269" stroke="#ef4444" stroke-dasharray="6 4"/>
+  <line x1="36" y1="313" x2="684" y2="313" stroke="#22c55e" stroke-dasharray="6 4"/>
+  <text x="44" y="264" class="mono label">70 — overbought</text>
+  <text x="44" y="328" class="mono label">30 — oversold</text>
+  <polyline fill="none" stroke="#a78bfa" stroke-width="2.5"
+    points="48,300 110,292 170,298 230,282 290,288 350,272 410,278 470,260 530,266 590,252 650,262 672,258"/>
+  <circle cx="590" cy="252" r="5" fill="#f59e0b"/>
+
+  <!-- alert box -->
+  <rect x="386" y="96" width="284" height="44" rx="8" fill="#7f1d1d" stroke="#ef4444"/>
+  <text x="404" y="115" class="mono small">MetaTrader Alert()</text>
+  <text x="404" y="133" class="mono alert">Sell Signal - RSI Overbought</text>
+
+  <text x="36" y="376" class="mono label">RSI &gt; 70 → "Sell Signal - RSI Overbought" alert · RSI &lt; 30 → "Buy Signal - RSI Oversold" alert</text>
+  <text x="36" y="400" class="mono small">Concept illustration — not a screenshot · Educational tool only, not financial advice. Trading involves risk; no results are guaranteed.</text>
+</svg>
