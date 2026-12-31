@@ -15,18 +15,21 @@ A small, educational MQL4 custom indicator that watches the Relative Strength In
 The whole indicator is the single file [`OTC.mq4`](OTC.mq4). On every tick it:
 
 1. Reads the current RSI value for the chart's symbol and timeframe, using the closing price (`iRSI` with `PRICE_CLOSE`).
-2. If RSI is **above 70**, it shows an alert: `Sell Signal - RSI Overbought`.
-3. If RSI is **below 30**, it shows an alert: `Buy Signal - RSI Oversold`.
+2. If RSI is **above the overbought level** (default 70), it shows an alert naming the symbol, timeframe, and RSI value.
+3. If RSI is **below the oversold level** (default 30), it shows the corresponding oversold alert.
 
-That's it — it draws nothing on the chart (no lines, arrows, or buffers); it only raises MetaTrader `Alert()` pop-ups. Treat the words "buy"/"sell" in the alert text as shorthand for "RSI is in oversold/overbought territory", not as a recommendation to trade.
+That's it — it draws nothing on the chart (no lines, arrows, or buffers); it only raises MetaTrader `Alert()` pop-ups. An overbought/oversold reading is a description of recent price movement, not a recommendation to buy or sell.
 
-## Input
+## Inputs
 
 | Input | Default | Meaning |
 |---|---|---|
 | `period` | `14` | RSI period |
+| `overboughtLevel` | `70` | Alert when RSI rises above this level |
+| `oversoldLevel` | `30` | Alert when RSI falls below this level |
+| `alertOncePerBar` | `true` | `true`: at most one alert per bar per direction. `false`: alert only when RSI first enters the zone, then stay quiet until it returns inside the band |
 
-The 70/30 thresholds are currently fixed in the code — edit `OTC.mq4` if you want different levels.
+Invalid inputs (period below 1, or oversold level not below the overbought level) are rejected when the indicator loads, with the reason printed to the Experts log.
 
 ## Installation (MetaTrader 4)
 
@@ -47,8 +50,7 @@ Note: this is an `.mq4` file for **MetaTrader 4**. There is no MT5 (`.mq5`) vers
 ## Limitations
 
 - **RSI only.** Despite what earlier versions of this README said, the code does not use MACD or moving averages — it is a single-indicator RSI alert.
-- **Alerts repeat.** The check runs on every tick, so while RSI stays above 70 or below 30 you may get repeated alerts; there is no once-per-bar or cooldown logic yet.
-- **Fixed thresholds.** 70/30 are hardcoded; only the RSI period is configurable from the inputs dialog.
+- **Alerts are throttled, not eliminated.** With the default `alertOncePerBar = true` you can still get one alert per bar for as long as RSI stays in the zone; use `false` if you only want the first entry into the zone. The current bar's RSI also moves tick by tick, so an alert can fire and then RSI can move back inside the band within the same bar.
 - **No chart drawing.** Nothing is plotted, so you won't see RSI or past signals on the chart itself.
 - **OTC charts vary by broker.** OTC feeds are provided by individual brokers/platforms and can differ from exchange prices; indicator readings on them should be treated with extra caution.
 
