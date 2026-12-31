@@ -58,7 +58,7 @@ Bug reports, ideas, and pull requests are welcome — see [CONTRIBUTING.md](CONT
 
 ## License
 
-No license file is included in this repository yet, so default copyright applies — please ask the author before reusing the code. (An earlier version of this README mentioned the MIT License, but no `LICENSE` file was ever added.)
+MIT — see [LICENSE](LICENSE).
 
 ---
 
